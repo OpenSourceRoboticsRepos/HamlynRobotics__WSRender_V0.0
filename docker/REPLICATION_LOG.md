@@ -4,23 +4,23 @@ year: 2019
 repo: HamlynRobotics__WSRender_V0.0
 url: https://github.com/HamlynRobotics/WSRender_V0.0
 commit: d31c061
-paper: WSRender: A Workspace Analysis and Visualization Toolbox for Robotic Manipulator Design and Verification
+paper: "WSRender: A Workspace Analysis and Visualization Toolbox for Robotic Manipulator Design and Verification"
 languages: MATLAB (C++ KDL side tool)
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.m, docker/octave_shims/ (Link, Revolute, Prismatic, SerialLink, jacob0, mdl_puma560akb, mdl_stanford, transl, boundary, libpointer, degtorad, verLessThan)
 base_image: gnuoctave/octave:9.4.0
-gpu_required: no
+gpu_required: "no"
 data: synthetic (joint-space grid sampling, no data files)
 demo: Ex1_SingleEvaluate section 4 (paper Use Case 1, dVRK vs Phantom Omni, 60^3 poses each) headless in Octave through BuildRobot/Global_One_Robot; six global kinematic indices + workspace volume compared with the authors' values
 run_command: docker build --progress=plain -t osrr/hamlynrobotics__wsrender_v0.0:demo . && docker run --rm --name osrr_wsrender osrr/hamlynrobotics__wsrender_v0.0:demo
 result: partial
-result_detail: Use Case 1 global indices reproduced: dVRK 6/6 identical to 4 decimals, Omni max |diff| 0.0002 (216000 poses each, ~8-10 min each, load ~5-10); Ex1 section 5 (Puma560-AKB/Stanford dynamic indices) only checked at N=15 (close, not exact), N=40 run did not finish in time box; volumes via an Octave alpha-shape stand-in, not MATLAB boundary()
+result_detail: "Use Case 1 global indices reproduced: dVRK 6/6 identical to 4 decimals, Omni max |diff| 0.0002 (216000 poses each, ~8-10 min each, load ~5-10); Ex1 section 5 (Puma560-AKB/Stanford dynamic indices) only checked at N=15 (close, not exact), N=40 run did not finish in time box; volumes via an Octave alpha-shape stand-in, not MATLAB boundary()"
 fixes: RTB 10 classdef (matlab.mixin.Copyable, object arrays, SE3) does not run in Octave -> minimal kinematics/inertia port of Link/SerialLink/fkine/jacob0/inertia; MATLAB boundary() missing -> Delaunay alpha-shape stand-in (critical alpha + shrink factor, components via dmperm); libpointer/degtorad/verLessThan shims; tb_optparse fetched from spatialmath-matlab; writable work dir with Config/ and Data/ (toolbox uses pwd)
 image_size: 4.3 GB (base octave image 4.29 GB)
 build_minutes: 1
 work_minutes: 100
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
