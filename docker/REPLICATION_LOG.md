@@ -101,7 +101,8 @@ Minimum Singular Value, Order-Independent Manipulability, Harmonic Mean Manipula
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/RAL/2019/repos/HamlynRobotics__WSRender_V0.0
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/HamlynRobotics__WSRender_V0.0.git
+cd HamlynRobotics__WSRender_V0.0
 docker build --progress=plain -t osrr/hamlynrobotics__wsrender_v0.0:demo .
 docker run --rm --name osrr_wsrender osrr/hamlynrobotics__wsrender_v0.0:demo          # ~17 min CPU
 # quicker smoke: -e WSR_N_UC1=20 -e WSR_TOL=0.03
